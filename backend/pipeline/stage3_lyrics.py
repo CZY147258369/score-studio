@@ -124,15 +124,22 @@ def run_stage3(job_dir: Path, quality: str = "high", device: str = "cuda") -> di
         model_dir = alt if alt.exists() else model_dir
 
     from faster_whisper import WhisperModel
+    import librosa
 
+    audio_16k, _ = librosa.load(str(vocal_wav), sr=16000, mono=True)
     use_device = "cuda" if device == "cuda" else "cpu"
     compute_type = "int8_float16" if use_device == "cuda" else "int8"
-    try:
-        model = WhisperModel(str(model_dir), device=use_device, compute_type=compute_type, local_files_only=True)
-    except Exception:
-        model = WhisperModel(str(model_dir), device="cpu", compute_type="int8", local_files_only=True)
 
-    segments, info = model.transcribe(str(vocal_wav), word_timestamps=True, vad_filter=True)
+    def _run_whisper(dev: str, ctype: str):
+        m = WhisperModel(str(model_dir), device=dev, compute_type=ctype, local_files_only=True)
+        segs_iter, inf = m.transcribe(audio_16k, word_timestamps=True, vad_filter=True)
+        return list(segs_iter), inf
+
+    try:
+        segments, info = _run_whisper(use_device, compute_type)
+    except Exception as e:
+        print(f"[STAGE3 WARN] Whisper {use_device} failed ({e}), falling back to CPU int8", flush=True)
+        segments, info = _run_whisper("cpu", "int8")
     language = getattr(info, "language", "zh") or "zh"
     words: list[dict] = []
     lines: list[dict] = []

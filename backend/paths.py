@@ -79,9 +79,10 @@ def build_offline_env(paths: RuntimePaths, extra: dict[str, str] | None = None) 
     env = dict(os.environ)
     for proxy_key in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
         env.pop(proxy_key, None)
-    # Prepend portable bin & python to PATH
+    # Prepend portable bin, python, and torch\lib (for ctranslate2/onnxruntime cublas64_12.dll) to PATH
     existing_path = env.get("PATH", "")
-    env["PATH"] = f"{paths.bin_dir};{paths.runtime_dir / 'python'};{existing_path}"
+    torch_lib = paths.runtime_dir / "python" / "Lib" / "site-packages" / "torch" / "lib"
+    env["PATH"] = f"{paths.bin_dir};{paths.runtime_dir / 'python'};{torch_lib};{existing_path}"
     env["SCORE_STUDIO_ROOT"] = str(paths.bundle_root)
     env["PYTHONNOUSERSITE"] = "1"
     env["PYTHONUTF8"] = "1"

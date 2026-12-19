@@ -47,6 +47,13 @@ export const ScoreViewport: React.FC<Props> = ({
     const api = new alphaTab.AlphaTabApi(hostRef.current, settings)
     apiRef.current = api
 
+    let tracksApplied = false
+    api.scoreLoaded.on((score) => {
+      if (!tracksApplied && score && score.tracks && score.tracks.length > 1) {
+        tracksApplied = true
+        api.renderTracks(score.tracks)
+      }
+    })
     api.renderFinished.on(() => {
       setRendered(true)
       onReady?.()

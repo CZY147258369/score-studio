@@ -229,9 +229,10 @@ function drawDrumPads(
   notes: TimelineData['notes'],
   t: number,
 ) {
-  const cols = 4
-  const rows = 2
-  const gap = 8
+  const narrow = w < 260
+  const cols = narrow ? 2 : 4
+  const rows = narrow ? 4 : 2
+  const gap = narrow ? 5 : 8
   const padW = (w - gap * (cols + 1)) / cols
   const padH = (h - gap * (rows + 1)) / rows
 
@@ -257,10 +258,11 @@ function drawDrumPads(
     ctx.strokeStyle = hit > 0.05 ? pad.color : 'rgba(255,255,255,0.12)'
     ctx.strokeRect(x, y, padW, padH)
     ctx.fillStyle = hit > 0.3 ? '#111216' : '#e5e7eb'
-    ctx.font = 'bold 11px sans-serif'
+    ctx.font = narrow ? 'bold 11px sans-serif' : 'bold 11px sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText(pad.label, x + padW / 2, y + padH / 2)
+    const text = narrow ? pad.label.split(' ')[0] : pad.label
+    ctx.fillText(text, x + padW / 2, y + padH / 2)
   })
 }
 
