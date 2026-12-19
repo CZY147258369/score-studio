@@ -1,0 +1,14 @@
+# Build artifacts, downloaded binaries, models, and user jobs (never commit binaries to git)
+dist/
+downloads_cache/
+tools/
+demo_audition/output/
+demo_audition/*.wav
+demo_audition/*.ogg
+demo_audition/*.mp3
+frontend/node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.log
