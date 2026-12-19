@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/audio/mixerengine.ts","./src/components/exportdrawer.tsx","./src/components/scoreviewport.tsx","./src/components/visualizercanvas.tsx","./src/pages/renderstage.tsx","./src/types/score.ts"],"version":"5.9.3"}
