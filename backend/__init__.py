@@ -1,0 +1,1 @@
+"""ScoreStudio backend package."""
