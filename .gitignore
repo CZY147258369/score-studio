@@ -2,10 +2,7 @@
 dist/
 downloads_cache/
 tools/
-demo_audition/output/
-demo_audition/*.wav
-demo_audition/*.ogg
-demo_audition/*.mp3
+demo_audition/
 frontend/node_modules/
 __pycache__/
 *.pyc
